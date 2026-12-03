@@ -1,0 +1,8 @@
+# Compiled Java files
+*.class
+
+# Compilation Output
+out/
+
+# Visual Studio Code
+.vscode/
