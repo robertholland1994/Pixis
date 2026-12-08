@@ -7,6 +7,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.JFrame;
+import javax.swing.ImageIcon;
 import javax.imageio.IIOException;
 
 public class ImageViewer
@@ -20,6 +21,7 @@ public class ImageViewer
         decoder.decode();
 
         JFrame frame = new JFrame();
+        frame.setIconImage(new ImageIcon("assets/pixis_icon.png").getImage());
         frame.setTitle("Pixis Image Viewer");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -27,6 +29,7 @@ public class ImageViewer
         frame.add(component);
         frame.pack();
         
+        frame.setResizable(false);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }

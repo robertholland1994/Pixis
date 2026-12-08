@@ -14,6 +14,8 @@ public class PPMDecoder
     private BufferedImage image;
     private BufferedInputStream stream;
 
+    private static final int MAX_DIMENSION = 8192;
+
     public PPMDecoder(String path)
     {
         this.path = path;
@@ -106,10 +108,13 @@ public class PPMDecoder
         throw new IIOException("Unexpected EOF in PPM file");
     }
 
-    private int appendDigit(int value, int data)
+    private int appendDigit(int value, int data) throws IIOException
     {
         if (value == -1)
             value = 0;
+        if (value > (Integer.MAX_VALUE - (data - '0')) / 10)
+            throw new IIOException("Integer overflow");
+
         return value * 10 + (data - '0');
     }
 
@@ -138,12 +143,12 @@ public class PPMDecoder
         int width, height, max;
         
         width = this.nextInt();
-        if (width <= 0)
-            this.throwInvalidHeader();
+        if (width <= 0 || width > MAX_DIMENSION)
+            throw new IIOException("Invalid header: image width " + width + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
 
         height = this.nextInt();
-        if (height <= 0)
-            this.throwInvalidHeader();
+        if (height <= 0 || height > MAX_DIMENSION)
+            throw new IIOException("Invalid header: image height " + height + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
         
         max = this.nextInt();
         if (max <= 0 || max >= 65536)
