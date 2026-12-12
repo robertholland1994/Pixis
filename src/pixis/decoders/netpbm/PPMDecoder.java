@@ -33,10 +33,66 @@ public class PPMDecoder
 
         if (format.equals("P3"))
             decodeP3();
+        else if (format.equals("P6"))
+            decodeP6();
         else
             throw new IIOException("Unsupported PPM format: " + format);
         
         stream.close();
+    }
+
+    private void decodeP3() throws IOException
+    {
+        int width, height, max;
+        
+        width = this.nextInt();
+        if (width <= 0 || width > MAX_DIMENSION)
+            throw new IIOException("Invalid header: image width " + width + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
+
+        height = this.nextInt();
+        if (height <= 0 || height > MAX_DIMENSION)
+            throw new IIOException("Invalid header: image height " + height + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
+        
+        max = this.nextInt();
+        if (max <= 0 || max >= 65536)
+            this.throwInvalidHeader();
+        
+        image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        
+        for (int h = 0; h < height; h++)
+        {
+            for (int w = 0; w < width; w++)
+            {
+                image.setRGB(w, h, this.getRGB(max, "P3"));
+            }
+        }
+    }
+
+    private void decodeP6() throws IOException
+    {
+        int width, height, max;
+        
+        width = this.nextInt();
+        if (width <= 0 || width > MAX_DIMENSION)
+            throw new IIOException("Invalid header: image width " + width + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
+
+        height = this.nextInt();
+        if (height <= 0 || height > MAX_DIMENSION)
+            throw new IIOException("Invalid header: image height " + height + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
+        
+        max = this.nextInt();
+        if (max <= 0 || max >= 65536)
+            this.throwInvalidHeader();
+        
+        image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+
+        for (int h = 0; h < height; h++)
+        {
+            for (int w = 0; w < width; w++)
+            {
+                image.setRGB(w, h, this.getRGB(max, "P6"));
+            }
+        }
     }
 
     private void throwInvalidHeader() throws IIOException
@@ -75,6 +131,22 @@ public class PPMDecoder
         return null;
     }
 
+    private int readSample(int max) throws IOException
+    {
+        int b1, b2;
+        b1 = stream.read();
+        if (b1 == -1)
+            throw new IIOException("Unexpected EOF in PPM file");
+        if (max <= 255)
+            return b1;
+            
+        b2 = stream.read();
+        if (b2 == -1)
+            throw new IIOException("Unexpected EOF in PPM file");
+        
+        return (b1 << 8) | b2;
+    }
+
     private int nextInt() throws IOException
     {
         int next = -1;
@@ -108,16 +180,6 @@ public class PPMDecoder
         throw new IIOException("Unexpected EOF in PPM file");
     }
 
-    private int appendDigit(int value, int data) throws IIOException
-    {
-        if (value == -1)
-            value = 0;
-        if (value > (Integer.MAX_VALUE - (data - '0')) / 10)
-            throw new IIOException("Integer overflow");
-
-        return value * 10 + (data - '0');
-    }
-
     private void skipComment() throws IOException
     {
         int data;
@@ -126,6 +188,16 @@ public class PPMDecoder
             if (this.isLineBreak(data))
                 return;
         }
+    }
+
+    private int appendDigit(int value, int data) throws IIOException
+    {
+        if (value == -1)
+            value = 0;
+        if (value > (Integer.MAX_VALUE - (data - '0')) / 10)
+            throw new IIOException("Integer overflow");
+
+        return value * 10 + (data - '0');
     }
 
     private boolean isLineBreak(int data)
@@ -138,43 +210,24 @@ public class PPMDecoder
         return (this.isLineBreak(data) || data == 9 ||data == 11 || data == 12 ||data == 32);
     }
 
-    private void decodeP3() throws IOException
+    private int getRGB(int max, String format) throws IOException
     {
-        int width, height, max;
-        
-        width = this.nextInt();
-        if (width <= 0 || width > MAX_DIMENSION)
-            throw new IIOException("Invalid header: image width " + width + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
+        if (!(format.equals("P3") || format.equals("P6")))
+            throw new IIOException("Unsupported PPM format: " + format);
 
-        height = this.nextInt();
-        if (height <= 0 || height > MAX_DIMENSION)
-            throw new IIOException("Invalid header: image height " + height + " is outside the permitted range (1 - " + MAX_DIMENSION + ")");
-        
-        max = this.nextInt();
-        if (max <= 0 || max >= 65536)
-            this.throwInvalidHeader();
-        
-        image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-        
-        for (int h = 0; h < height; h++)
+        int r, g, b;
+        if (format.equals("P3"))
         {
-            for (int w = 0; w < width; w++)
-            {
-                image.setRGB(w, h, this.getRGB(max));
-            }
+            r = this.nextInt();
+            g = this.nextInt();
+            b = this.nextInt();
         }
-    }
-
-    public BufferedImage getImage()
-    {
-        return image;
-    }
-
-    private int getRGB(int max) throws IOException
-    {
-        int r = this.nextInt();
-        int g = this.nextInt();
-        int b = this.nextInt();
+        else
+        {
+            r = this.readSample(max);
+            g = this.readSample(max);
+            b = this.readSample(max);
+        }
 
         if (r > max || g > max || b > max)
             throw new IIOException("RGB value greater than MaxVal");
@@ -193,5 +246,10 @@ public class PPMDecoder
     {
         double scaled = ((double) sample / max) * 255;
         return (int) Math.round(scaled);
+    }
+
+    public BufferedImage getImage()
+    {
+        return image;
     }
 }
