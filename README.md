@@ -10,23 +10,28 @@ The primary focus is correctness, followed by performance and memory efficiency.
 
 ## Development Status
 
-Pixis is currently in alpha development, working towards v0.1.0, which will introduce support for the Netpbm suite.
+Pixis is currently in alpha development (v0.1.0-alpha.2), working towards v0.1.0, which will introduce support for the Netpbm suite.
 
-The initial implementation of PPM P3 is complete. Further improvements to the P3 decoder will be made during beta development.
+The initial implementations of PPM P3 and P6 are complete. Further improvements to the PPM decoder will be made during beta development.
 
-The next format to be implemented is PPM P6.
+The next format to be implemented is PBM P1.
 
 ## Supported Formats
 
 | Format | Encoding | Status |
 |---|---|---|
 | PPM | P3 (Plain) | Implemented |
+| PPM | P6 (Raw) | Implemented |
 
 ## Current Features
 
-- PPM P3 image decoding and display.
-- Buffered file reading and support for comments and whitespace.
+- PPM P3 and P6 image decoding and display.
+- Support for ASCII and binary colour samples.
+- Support for single-byte and two-byte binary colour samples.
+- Big-endian sample reconstruction.
+- Buffered file reading and support for header comments and whitespace.
 - Header and RGB sample validation.
+- Unexpected EOF detection.
 - Integer overflow detection during decimal integer parsing.
 - Support for MaxVal values between 1 and 65,535, with samples scaled to 8-bit RGB for display.
 - Image dimensions limited to 8,192 pixels per axis.
