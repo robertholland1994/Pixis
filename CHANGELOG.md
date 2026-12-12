@@ -4,6 +4,21 @@ All notable changes to Pixis will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-12
+
+### Added
+
+- Initial implementation of the PPM P6 decoder.
+- Support for single-byte and two-byte binary colour samples.
+- Big-endian colour sample reconstruction.
+- Unexpected EOF detection when reading binary colour samples.
+- PPM P6 sample images with varying MaxVal values.
+
+### Changed
+
+- Updated `getRGB()` to support both ASCII and binary colour sample reading.
+- Reorganised methods within `PPMDecoder` based on their responsibilities.
+
 ## [0.1.0-alpha.1] - 2026-12-08
 
 ### Added
