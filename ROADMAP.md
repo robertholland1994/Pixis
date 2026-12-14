@@ -13,7 +13,7 @@ The first release will focus on implementing the entire Netpbm family of image f
 - [x] P3 — PPM (ASCII)
 - [ ] P4 — PBM (Binary)
 - [ ] P5 — PGM (Binary)
-- [ ] P6 — PPM (Binary)
+- [x] P6 — PPM (Binary)
 - [ ] P7 — PAM
 
 All seven formats will be supported before releasing v0.1.0.
