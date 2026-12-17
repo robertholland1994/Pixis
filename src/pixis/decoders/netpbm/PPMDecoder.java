@@ -26,7 +26,7 @@ public class PPMDecoder
         this.stream = new BufferedInputStream(new FileInputStream(path));
     }
 
-    public void decode() throws IOException
+    public BufferedImage decode() throws IOException
     {
         this.open();
         String format = this.next();
@@ -37,8 +37,9 @@ public class PPMDecoder
             decodeP6();
         else
             throw new IIOException("Unsupported PPM format: " + format);
-        
+
         stream.close();
+        return image;
     }
 
     private void decodeP3() throws IOException
@@ -246,10 +247,5 @@ public class PPMDecoder
     {
         double scaled = ((double) sample / max) * 255;
         return (int) Math.round(scaled);
-    }
-
-    public BufferedImage getImage()
-    {
-        return image;
     }
 }

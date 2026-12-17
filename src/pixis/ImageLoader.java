@@ -14,12 +14,7 @@ public class ImageLoader
         String extension = this.getFileExtension(path);
 
         if (extension.equals("ppm"))
-        {
-            PPMDecoder decoder = new PPMDecoder(path);
-            decoder.decode();
-            
-            return decoder.getImage();
-        }
+            return new PPMDecoder(path).decode();
         else
             throw new IllegalArgumentException("Unsupported file extension: " + extension);
     }
