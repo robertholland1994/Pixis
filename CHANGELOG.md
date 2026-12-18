@@ -4,6 +4,23 @@ All notable changes to Pixis will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3] - 2026-12-18
+
+### Added
+
+- Initial implementation of the PBM P1 decoder.
+- Support for reading ASCII bitmap samples.
+- PBM raster sample validation.
+- Five PBM P1 sample images.
+- ImageLoader class for selecting decoders based on file extensions.
+
+### Changed
+
+- Separated image loading from ImageViewer.
+- Updated PPMDecoder.decode() to return a BufferedImage.
+- Improved file path and extension validation.
+- Moved command-line argument validation into Pixis.
+
 ## [0.1.0-alpha.2] - 2026-12-12
 
 ### Added
