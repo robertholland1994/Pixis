@@ -1,6 +1,7 @@
 package pixis;
 
 import pixis.decoders.netpbm.PPMDecoder;
+import pixis.decoders.netpbm.PBMDecoder;
 
 import java.nio.file.Path;
 import java.io.IOException;
@@ -15,6 +16,8 @@ public class ImageLoader
 
         if (extension.equals("ppm"))
             return new PPMDecoder(path).decode();
+        else if (extension.equals("pbm"))
+            return new PBMDecoder(path).decode(); 
         else
             throw new IllegalArgumentException("Unsupported file extension: " + extension);
     }

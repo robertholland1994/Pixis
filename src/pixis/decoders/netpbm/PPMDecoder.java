@@ -108,6 +108,11 @@ public class PPMDecoder
         int data;
         while ((data = stream.read()) != -1)
         {
+            if (this.isWhiteSpace(data) && token.length() > 0)
+                return token;
+            if (this.isWhiteSpace(data))
+                continue;
+
             if (data == 35)
             {
                 this.skipComment();
@@ -117,11 +122,6 @@ public class PPMDecoder
                 
                 continue;
             }
-            
-            if (this.isWhiteSpace(data) && token.length() > 0)
-                return token;
-            if (this.isWhiteSpace(data))
-                continue;
 
             token += (char) data;
         }
@@ -129,7 +129,7 @@ public class PPMDecoder
         if (token.length() > 0)
             return token;
 
-        return null;
+        throw new IIOException("Unexpected EOF in PPM file");
     }
 
     private int readSample(int max) throws IOException
