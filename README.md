@@ -12,16 +12,17 @@ The primary focus is correctness, followed by performance and memory efficiency.
 
 Pixis is currently in alpha development (v0.1.0-alpha.2), working towards v0.1.0, which will introduce support for the Netpbm suite.
 
-The initial implementations of PPM P3 and P6 are complete. Further improvements to the PPM decoder will be made during beta development.
+The initial implementations of PBM P1, PPM P3 and P6 are complete. Further improvements to the decoder(s) will be made during beta development.
 
-The next format to be implemented is PBM P1.
+The next format to be implemented is PBM P4.
 
 ## Supported Formats
 
 | Format | Encoding | Status |
 |---|---|---|
-| PPM | P3 (Plain) | Implemented |
+| PPM | P3 (ASCII) | Implemented |
 | PPM | P6 (Raw) | Implemented |
+| PBM | P1 (ASCII) | Implemented |
 
 ## Current Features
 
