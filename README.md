@@ -26,7 +26,7 @@ The next format to be implemented is PBM P4.
 
 ## Current Features
 
-- PPM P3 and P6 image decoding and display.
+- PBM P1, PPM P3 and P6 image decoding and display.
 - Support for ASCII and binary colour samples.
 - Support for single-byte and two-byte binary colour samples.
 - Big-endian sample reconstruction.
