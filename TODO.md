@@ -12,7 +12,7 @@
 - [ ] Implement support for multiple images within a single P6 file.
 - [ ] Replace hardcoded ASCII values with character literals where appropriate.
 - [ ] Implement CLI argument parsing to support options in addition to the image path.
-- [ ] Implement the remaining Netpbm formats (PBM P1/P4, PGM P2/P5 and PAM P7).
+- [ ] Implement the remaining Netpbm formats (PBM P4, PGM P2/P5 and PAM P7).
 
 ## Under Investigation
 
