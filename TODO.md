@@ -1,7 +1,6 @@
 # Pixis TODO
-
-- [ ] Implement the PBM P1 decoder.
-- [ ] Extract shared Netpbm parsing functionality into a `NetpbmReader` class, including `next()`, `nextInt()` and `readSample()`.
+- [x] Implement the PBM P1 decoder.
+- [ ] Extract shared Netpbm parsing functionality into a `NetpbmReader` class, including `next()`, `nextInt()`, `readSample()` and `readAsciiBit()`
 - [ ] Expand `throwInvalidHeader()` to accept the invalid header field (width, height or MaxVal) and provide more specific error messages.
 - [ ] Implement a shared `decodeImage(format)` method to replace `decodeP3()` and `decodeP6()`.
 - [ ] Implement a shared method to check for unexpected EOF and throw the appropriate exception.

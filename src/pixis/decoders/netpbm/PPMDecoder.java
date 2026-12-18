@@ -26,7 +26,7 @@ public class PPMDecoder
         this.stream = new BufferedInputStream(new FileInputStream(path));
     }
 
-    public void decode() throws IOException
+    public BufferedImage decode() throws IOException
     {
         this.open();
         String format = this.next();
@@ -37,8 +37,9 @@ public class PPMDecoder
             decodeP6();
         else
             throw new IIOException("Unsupported PPM format: " + format);
-        
+
         stream.close();
+        return image;
     }
 
     private void decodeP3() throws IOException
@@ -107,6 +108,11 @@ public class PPMDecoder
         int data;
         while ((data = stream.read()) != -1)
         {
+            if (this.isWhiteSpace(data) && token.length() > 0)
+                return token;
+            if (this.isWhiteSpace(data))
+                continue;
+
             if (data == 35)
             {
                 this.skipComment();
@@ -116,11 +122,6 @@ public class PPMDecoder
                 
                 continue;
             }
-            
-            if (this.isWhiteSpace(data) && token.length() > 0)
-                return token;
-            if (this.isWhiteSpace(data))
-                continue;
 
             token += (char) data;
         }
@@ -128,7 +129,7 @@ public class PPMDecoder
         if (token.length() > 0)
             return token;
 
-        return null;
+        throw new IIOException("Unexpected EOF in PPM file");
     }
 
     private int readSample(int max) throws IOException
@@ -246,10 +247,5 @@ public class PPMDecoder
     {
         double scaled = ((double) sample / max) * 255;
         return (int) Math.round(scaled);
-    }
-
-    public BufferedImage getImage()
-    {
-        return image;
     }
 }

@@ -8,7 +8,7 @@ The following roadmap outlines what I currently plan to implement. This will lik
 
 The first release will focus on implementing the entire Netpbm family of image formats.
 
-- [ ] P1 — PBM (ASCII)
+- [x] P1 — PBM (ASCII)
 - [ ] P2 — PGM (ASCII)
 - [x] P3 — PPM (ASCII)
 - [ ] P4 — PBM (Binary)
