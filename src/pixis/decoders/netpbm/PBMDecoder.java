@@ -65,7 +65,7 @@ public class PBMDecoder
         }
     }
 
-    private void decodeP4()
+    private void decodeP4() throws IOException
     {
         throw new IIOException("P4 decoding is not yet supported");
     }
